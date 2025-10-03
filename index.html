@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор Ресурсов Caravel Caribbean</title>
+    
+    <style>
+        /* Общие стили */
+        body {
+            font-family: 'Courier New', monospace; 
+            background-color: #FDF5E6; 
+            display: flex;
+            flex-direction: column; 
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            color: #333; 
+        }
+
+        /* КОНТЕЙНЕР ДЛЯ РАЗМЕЩЕНИЯ БЛОКОВ РЯДОМ */
+        .main-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 25px; /* Увеличим расстояние между блоками */
+            margin-top: 30px;
+            width: 820px; /* Увеличим общую ширину */
+        }
+        
+        .calculator-area {
+             display: flex;
+             flex-direction: column;
+             align-items: center;
+             width: 400px; /* Ширина блока калькулятора */
+        }
+
+        .calculator-area h2 {
+            font-size: 28px;
+            color: #8B4513; 
+            margin-bottom: 10px;
+            padding: 10px;
+            border-bottom: 2px solid #D2B48C;
+        }
+
+        .calculator {
+            background: #FFFAF0; 
+            padding: 30px;
+            border-radius: 5px; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+            width: 100%; 
+            text-align: center;
+            border: 1px solid #D2B48C; 
+        }
+
+        /* ПАНЕЛЬ ПРАВИЛ УЛУЧШЕНА */
+        .rules-panel {
+            background: #FAF0E6; 
+            padding: 20px;
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+            width: 400px; /* Увеличим ширину блока правил до 400px */
+            text-align: left;
+            border: 1px solid #D2B48C;
+            order: 1; 
+        }
+
+        .rules-panel h2, .rules-panel h3 {
+            color: #A0522D;
+            white-space: nowrap; /* Важно: Запрещаем перенос заголовков */
+        }
+        
+        .rules-panel ul {
+            list-style-type: none; /* Убираем стандартные маркеры */
+            padding-left: 10px;
+        }
+        
+        .rules-panel li {
+            font-size: 13px; /* Уменьшаем шрифт для лучшего размещения */
+            margin-bottom: 5px;
+        }
+        
+        /* Стили для кнопки расчета */
+        .calc-button {
+            background-color: #556B2F;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 3px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s;
+            font-family: inherit;
+            margin-top: 15px;
+            display: block; 
+            margin-left: auto;
+            margin-right: auto;
+        }
+        .calc-button:hover { background-color: #6B8E23; }
+
+        /* Стили для кнопки-ссылки на проект */
+        .project-link-button {
+            display: inline-block;
+            margin-top: 25px;
+            padding: 12px 25px;
+            background-color: #0088CC;
+            color: white;
+            text-decoration: none; 
+            font-weight: bold;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-family: 'Courier New', monospace;
+            font-size: 16px;
+        }
+        .project-link-button:hover {
+            background-color: #0077B3;
+        }
+        
+        /* Стили для полей ввода и результата */
+        .input-item { margin-bottom: 15px; }
+        label { display: block; margin-bottom: 5px; font-weight: bold; font-size: 14px; text-align: left; }
+        input[type="number"] { width: 95%; padding: 8px; border: 1px solid #A0522D; border-radius: 3px; font-family: inherit; box-sizing: border-box; }
+        .result { background-color: #FFEC8B; padding: 15px; border-radius: 5px; font-size: 26px; font-weight: bold; color: #483C32; margin-top: 15px; border: 2px solid #CDAA7D; }
+        .daily-income-line { font-size: 16px; margin-top: 5px; color: #483C32; }
+
+    </style>
+</head>
+<body>
+    <div class="calculator-area">
+        <h2>Caravel Caribbean</h2>
+        
+        <a href="https://t.me/+i802FTpa-jRjMmMy" target="_blank" class="project-link-button">
+            ПЕРЕЙТИ В CARAVEL CARIBBEAN (TELEGRAM)
+        </a>
+    </div>
+
+    <div class="main-layout">
+        
+        <div class="calculator">
+            <h1>Расчет Дохода и Баланса</h1>
+            
+            <div class="input-item">
+                <label for="area">Площадь Страны (в км²):</label>
+                <input type="number" id="area" value="213000">
+            </div>
+            
+            <div class="input-item">
+                <label for="modifier">Общий Множитель (Технологии/Стабильность):</label>
+                <input type="number" id="modifier" value="1.0" step="0.1">
+            </div>
+
+            <div class="input-item">
+                <label for="oldBalance">Старый Баланс Казны (опционально):</label>
+                <input type="number" id="oldBalance" value="0">
+            </div>
+            
+            <button onclick="calculateIncome()" class="calc-button">Рассчитать Доход</button>
+            
+            <p>Новый Баланс Казны:</p>
+            <p class="result" id="resultDisplay">0</p>
+        </div>
+
+        <div class="rules-panel">
+            <h2>Правила Расчета Дохода:</h2>
+            <p>Итоговый Баланс: Старый Баланс + Дневной Доход.</p>
+            
+            <h3>Базовый Доход по Площади:</h3>
+            <ul>
+                <li>Мелкие Страны (0 - 100.000 км²): 3 единицы валюты за каждые 1.000 км²</li>
+                <li>Средние Страны (100.001 - 500.000 км²): 1 единица валюты за каждые 1.000 км²</li>
+                <li>Большие Страны (500.001 - 1.200.000 км²): 0.7 единицы валюты за каждые 1.000 км²</li>
+                <li>Огромные Страны (1.200.001+ км²): 0.5 единицы валюты за каждые 1.000 км²</li>
+            </ul>
+            <p class="example">Пример: 213.000 км² (Средняя страна) даст 213 валюты базового дохода.</p>
+        </div>
+    </div>
+    
+    <script>
+        function calculateIncome() {
+            // 1. Получаем значения из полей
+            const area = parseFloat(document.getElementById('area').value) || 0;
+            const modifier = parseFloat(document.getElementById('modifier').value) || 1.0;
+            const oldBalance = parseFloat(document.getElementById('oldBalance').value) || 0; 
+            
+            let baseIncomePerThousand = 0; 
+            let countryType = "";
+            
+            if (isNaN(area) || isNaN(modifier) || isNaN(oldBalance) || area < 0) {
+                 document.getElementById('resultDisplay').innerHTML = "Ошибка: Введите корректные числа";
+                 return;
+            }
+
+            // 2. Определение типа страны и коэффициента
+            if (area <= 100000) {
+                baseIncomePerThousand = 3.0;
+                countryType = "Мелкая (x3.0)";
+            } else if (area <= 500000) {
+                baseIncomePerThousand = 1.0;
+                countryType = "Средняя (x1.0)";
+            } else if (area <= 1200000) {
+                baseIncomePerThousand = 0.7;
+                countryType = "Большая (x0.7)";
+            } else {
+                baseIncomePerThousand = 0.5;
+                countryType = "Огромная (x0.5)";
+            }
+            
+            // 3. Расчет Дневного Дохода
+            const baseDailyIncome = (area / 1000) * baseIncomePerThousand;
+            const netDailyIncome = baseDailyIncome * modifier;
+            
+            // 4. Расчет Итогового Баланса (Старый Баланс + Новый Доход)
+            const finalBalance = oldBalance + netDailyIncome;
+
+            // 5. Вывод результата
+            document.getElementById('resultDisplay').innerHTML = 
+                `${finalBalance.toFixed(2)} валюты <br> 
+                 <span class="daily-income-line">
+                    (Тип: ${countryType}, Доход: ${netDailyIncome.toFixed(2)})
+                 </span>`;
+        }
+        
+        window.onload = calculateIncome;
+    </script>
+</body>
+</html>
